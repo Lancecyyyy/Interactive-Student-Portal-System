@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lasallian Student Registry — DLSU-D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <!-- LOGO PLACEHOLDER: swap this div for <img src="dlsud-logo.png" class="seal" alt="DLSU-D logo"> once you have the official seal -->
+      <div class="seal seal-placeholder" title="Replace with the official DLSU-D logo">
+        <<img src="logo.webp" class="seal" alt="DLSU-D logo">
+      </div>
+      <div class="brand-text">
+        <p class="brand-eyebrow">College of Information &amp; Computer Studies</p>
+        <h1 class="brand-title">Lasallian Student Registry</h1>
+        <p class="brand-sub">De La Salle University – Dasmariñas · Interactive Enrollment Console</p>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-pill"><span class="stat-num" id="statTotal">0</span><span class="stat-label">Enrolled</span></div>
+      <div class="stat-pill"><span class="stat-num" id="statCourses">0</span><span class="stat-label">Programs</span></div>
+      <div class="stat-pill"><span class="stat-num" id="statAvgAge">—</span><span class="stat-label">Avg. Age</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="grid">
+
+    <!-- ================= FORM PANEL ================= -->
+    <div class="panel form-panel">
+      <h2 class="panel-title" id="formTitle"><span class="dot"></span>Enroll a Student</h2>
+      <p class="panel-desc" id="formDesc">Fill in the details below to add a new Lasallian to the registry.</p>
+
+      <form id="studentForm" novalidate>
+        <div class="field" id="field-photo">
+          <label>Photo <span class="label-optional">(optional)</span></label>
+          <div class="photo-row">
+            <div class="photo-preview" id="photoPreview">
+              <span id="photoPreviewPlaceholder">＋</span>
+              <img id="photoPreviewImg" alt="" style="display:none;">
+            </div>
+            <div class="photo-actions">
+              <label for="photoInput" class="upload-btn">Choose Photo</label>
+              <input type="file" id="photoInput" accept="image/*" hidden>
+              <button type="button" class="remove-photo-btn" id="removePhotoBtn" style="display:none;">Remove photo</button>
+              <p class="photo-hint">JPG or PNG. Falls back to initials if skipped.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" id="field-name">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="e.g. Juan Dela Cruz" autocomplete="off">
+          <span class="err-msg">Please enter the student's full name.</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field" id="field-age">
+            <label for="age">Age</label>
+            <input type="number" id="age" placeholder="18" min="14" max="60">
+            <span class="err-msg">Enter a valid age (14–60).</span>
+          </div>
+          <div class="field" id="field-year">
+            <label for="year">Year Level</label>
+            <select id="year">
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year">2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+              <option value="4th Year">4th Year</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" id="field-course">
+          <label for="course">Course / Program</label>
+          <select id="course">
+            <option value="">Select a program…</option>
+            <optgroup label="College of Information &amp; Computer Studies">
+              <option>BS Information Technology</option>
+              <option>BS Computer Science</option>
+            </optgroup>
+            <optgroup label="Other Colleges">
+              <option>BS Business Administration</option>
+              <option>BS Accountancy</option>
+              <option>BS Nursing</option>
+              <option>BS Psychology</option>
+              <option>BS Criminology</option>
+              <option>BS Hotel &amp; Restaurant Management</option>
+              <option>Bachelor of Elementary Education</option>
+              <option>BS Civil Engineering</option>
+            </optgroup>
+          </select>
+          <span class="err-msg">Please select a course.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submitBtn">
+          <span id="submitBtnLabel">＋ Add Student</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="cancelEditBtn" style="display:none;">Cancel edit</button>
+      </form>
+      <p class="form-footnote">A Student Number and digital Lasallian ID card are generated automatically upon enrollment.</p>
+    </div>
+
+    <!-- ================= ROSTER PANEL ================= -->
+    <div class="panel roster-panel">
+      <div class="roster-head">
+        <div class="search-wrap">
+          <input type="text" id="searchInput" placeholder="Search by name…">
+        </div>
+        <select class="sort-select" id="courseFilter">
+          <option value="">All Courses</option>
+          <option>BS Information Technology</option>
+          <option>BS Computer Science</option>
+          <option>BS Business Administration</option>
+          <option>BS Accountancy</option>
+          <option>BS Nursing</option>
+          <option>BS Psychology</option>
+          <option>BS Criminology</option>
+          <option>BS Hotel &amp; Restaurant Management</option>
+          <option>Bachelor of Elementary Education</option>
+          <option>BS Civil Engineering</option>
+        </select>
+        <select class="sort-select" id="sortSelect">
+          <option value="recent">Sort: Recently added</option>
+          <option value="name">Sort: Name (A–Z)</option>
+          <option value="age">Sort: Age</option>
+          <option value="course">Sort: Course</option>
+        </select>
+        <div class="roster-actions">
+          <button type="button" class="print-btn" id="exportBtn">⬇ Export CSV</button>
+          <button type="button" class="print-btn" id="printBtn">🖨 Print</button>
+          <button type="button" class="print-btn danger-btn" id="clearAllBtn">🗑 Clear All</button>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="output"></div>
+    </div>
+
+  </div>
+
+  <div class="footer-note">Laboratory Activity 5 · Module 4: JavaScript Programming · <b>Interactive Student Portal System</b> — built for DLSU-D CICS</div>
+</div>
+
+<div id="toast-stack"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
